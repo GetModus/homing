@@ -1,0 +1,48 @@
+{
+  "name": "modus-next",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Greenfield TypeScript command surface for Modus-next.",
+  "bin": {
+    "modus": "./src/cli.ts"
+  },
+  "scripts": {
+    "modus": "node ./src/cli.ts",
+    "doctor": "node ./src/cli.ts doctor",
+    "status": "node ./src/cli.ts status",
+    "persona": "node ./src/cli.ts persona",
+    "validate-boundaries": "node ./src/cli.ts validate-boundaries",
+    "ds4-status": "node ./src/cli.ts ds4 status",
+    "homing-session-start": "node ./src/cli.ts homing session start --apply",
+    "homing-sessions": "node ./src/cli.ts homing sessions",
+    "daemon": "node ./src/cli.ts daemon once --apply",
+    "spindle": "node ./src/cli.ts homing spindle --limit 200 --apply",
+    "eod": "node ./src/cli.ts eod generate --apply",
+    "sources": "node ./src/cli.ts sources status",
+    "safari-status": "node ./tools/safari/pi-safari.mjs status",
+    "safari-tabs": "node ./tools/safari/pi-safari.mjs tabs",
+    "safari-active": "node ./tools/safari/pi-safari.mjs active",
+    "wraith-awaiting": "node ./src/cli.ts wraith awaiting --limit 50",
+    "wraith-review": "node ./src/cli.ts wraith review-packet --limit 50 --task-name daily-wraith-review",
+    "omi-wraith-export": "node ./src/cli.ts omi export-wraith --limit 25 --apply && node ./src/cli.ts wraith export-review --source-system omi-conversations --clean --apply",
+    "omi-review-assist": "node ./src/cli.ts omi review-assist --limit 50",
+    "lastclip-ledger": "node ./apps/ModusBunker/script/lastclip_revenue_ledger.mjs",
+    "automations": "node -e \"const r=require('./automations/registry.json'); console.log(JSON.stringify({version:r.version, automations:r.automations.map(a=>({id:a.id,status:a.status,kind:a.kind,command:a.command,may_write_homing:a.may_write_homing}))}, null, 2))\"",
+    "x-signal-radar": "python3 ./plugins/x-signal-radar/scripts/x_content_cycle.py",
+    "social-capture": "node ./social/tools/social-capture.mjs --apply",
+    "social-build-packets": "node ./social/tools/social-build-packets.mjs --apply",
+    "social-cycle": "node ./social/tools/social-cycle.mjs",
+    "social-mux-voiceover": "node ./social/tools/mux-voiceover.mjs",
+    "test": "node --test test/*.test.ts",
+    "verify": "npm run check && npm run test && npm run doctor && npm run validate-boundaries",
+    "check": "tsc --noEmit && tsc -p wraith/runtime/wraith/extension/tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "typescript": "^6.0.3"
+  },
+  "engines": {
+    "node": ">=25"
+  }
+}
